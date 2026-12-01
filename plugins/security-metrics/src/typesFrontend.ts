@@ -84,7 +84,7 @@ export type Vulnerability = {
   dateFirstSeen: string;
   statusInfo: VulnerabilityStatusInfo;
   severityUpdatedAt?: string;
-  scannerSpecificInfo: ScannerSpecificInfo;
+  scannerSpecificInfo: ScannerSpecificInfo | null;
 };
 
 export type VulnerabilityStatusInfo =

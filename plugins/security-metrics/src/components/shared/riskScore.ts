@@ -59,7 +59,7 @@ export const aggregatedToRiskInputs = (
 };
 
 export const vulnerabilityToRiskInputs = (v: Vulnerability): RiskInputs => {
-  const sysdig = v.scannerSpecificInfo.sysdigInfo;
+  const sysdig = v.scannerSpecificInfo?.sysdigInfo;
   let runningFraction: number | null = null;
   if (v.scanners.includes(Scanner.Sysdig) && sysdig) {
     runningFraction = sysdig.isRunning ? 1 : 0;
