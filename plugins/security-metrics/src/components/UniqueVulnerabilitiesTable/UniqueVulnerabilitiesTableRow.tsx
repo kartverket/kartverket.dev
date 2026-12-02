@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDate } from 'date-fns';
 import type {
   AggregatedAffectedComponent,
   AggregatedVulnerability,
@@ -23,7 +24,12 @@ import { StyledTableRow } from '../shared/StyledTableRow';
 import { AggregatedVulnerabilityContext } from './AggregatedVulnerabilityContext';
 import { ContextTag } from './ContextTag.tsx';
 import { ClusterTag } from './ClusterTag.tsx';
-import { groupClustersByLabel, sortClusters } from './utils';
+import {
+  getLatestDateFirstSeen,
+  groupClustersByLabel,
+  sortClusters,
+} from './utils';
+import { isRecent } from '../../utils/isRecent';
 
 type Props = {
   vulnerability: AggregatedVulnerability;
@@ -50,6 +56,23 @@ const ComponentClusters = ({ clusters }: { clusters: string[] }) => {
     </Box>
   );
 };
+
+const DateFirstSeen = ({ date }: { date: string }) => (
+  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+    <Typography variant="body2" component="span">
+      {date ? formatDate(date, 'dd.MM.yyyy') : '–'}
+    </Typography>
+    {isRecent(date, 7) && (
+      <Typography
+        variant="body2"
+        component="span"
+        sx={{ color: 'success.main', fontWeight: 600, wordBreak: 'keep-all' }}
+      >
+        Ny
+      </Typography>
+    )}
+  </Box>
+);
 
 const ComponentContextTags = ({
   component,
@@ -123,6 +146,10 @@ export const UniqueVulnerabilitiesTableRow = ({ vulnerability }: Props) => {
         </TableCell>
 
         <TableCell>
+          <DateFirstSeen date={getLatestDateFirstSeen(vulnerability)} />
+        </TableCell>
+
+        <TableCell>
           <AggregatedVulnerabilityContext vulnerability={vulnerability} />
         </TableCell>
 
@@ -178,7 +205,7 @@ export const UniqueVulnerabilitiesTableRow = ({ vulnerability }: Props) => {
       {canExpand && (
         <TableRow>
           <TableCell
-            colSpan={4}
+            colSpan={5}
             sx={{
               p: 0,
               borderBottom: expanded
@@ -198,6 +225,9 @@ export const UniqueVulnerabilitiesTableRow = ({ vulnerability }: Props) => {
                     >
                       <TableCell sx={{ borderBottom: 'none', width: 190 }} />
                       <TableCell sx={{ borderBottom: 'none', width: '30%' }} />
+                      <TableCell sx={{ borderBottom: 'none', width: 130 }}>
+                        <DateFirstSeen date={component.dateFirstSeen} />
+                      </TableCell>
                       <TableCell sx={{ borderBottom: 'none', width: 360 }}>
                         {showComponentContext && (
                           <ComponentContextTags

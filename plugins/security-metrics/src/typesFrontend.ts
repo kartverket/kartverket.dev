@@ -183,6 +183,7 @@ export type UniqueVulnerabilities = {
 
 export type AggregatedAffectedComponent = {
   componentName: string;
+  dateFirstSeen: string;
   status: Status | null;
   isDirect: boolean | null;
   isRunning: boolean | null;
@@ -197,6 +198,7 @@ export type AggregatedVulnerability = {
   isFixable: boolean;
   isExploitable: boolean;
   isCisaKEV: boolean;
+  latestDateFirstSeen: string;
   affectedComponents: AggregatedAffectedComponent[];
 };
 

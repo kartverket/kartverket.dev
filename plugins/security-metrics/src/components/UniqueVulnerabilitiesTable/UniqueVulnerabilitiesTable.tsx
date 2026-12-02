@@ -25,6 +25,7 @@ import { CONTEXT_FACETS } from '../shared/contextDescriptions';
 import { UniqueVulnerabilitiesFilters } from './UniqueVulnerabilitiesFilters';
 import {
   compareByAffectedComponents,
+  compareByDate,
   compareByPriority,
   compareBySeverity,
   componentMatchesClusters,
@@ -147,6 +148,14 @@ export const UniqueVulnerabilitiesTable = ({ data, showOpen }: Props) => {
         return sortOrder === 'desc' ? diff : -diff;
       }
 
+      if (sortType === 'Dato') {
+        const dateDiff = compareByDate(a, b);
+        if (dateDiff !== 0) {
+          return sortOrder === 'desc' ? dateDiff : -dateDiff;
+        }
+        return compareBySeverity(a, b);
+      }
+
       if (sortType === 'Komponenter') {
         const componentDiff = compareByAffectedComponents(a, b);
         if (componentDiff !== 0) {
@@ -257,6 +266,21 @@ export const UniqueVulnerabilitiesTable = ({ data, showOpen }: Props) => {
 
               <TableCell width="30%">Beskrivelse</TableCell>
 
+              <TableCell width="130">
+                <Tooltip
+                  title="Når sårbarheten ble oppdaget. Ved flere komponenter vises den nyeste datoen."
+                  placement="top"
+                >
+                  <TableSortLabel
+                    active={sortType === 'Dato'}
+                    direction={sortType === 'Dato' ? sortOrder : 'desc'}
+                    onClick={() => handleSortChange('Dato')}
+                  >
+                    Dato
+                  </TableSortLabel>
+                </Tooltip>
+              </TableCell>
+
               <TableCell width="360">
                 <Stack direction="row" alignItems="center" gap={0.5}>
                   <TableSortLabel
@@ -314,7 +338,7 @@ export const UniqueVulnerabilitiesTable = ({ data, showOpen }: Props) => {
 
             {paginatedVulnerabilities.length === 0 && (
               <TableRow>
-                <TableCell colSpan={4}>
+                <TableCell colSpan={5}>
                   <Box sx={{ py: 3 }}>
                     <Typography align="center" sx={{ opacity: 0.8 }}>
                       Ingen sårbarheter matcher søk eller filtre
@@ -328,7 +352,7 @@ export const UniqueVulnerabilitiesTable = ({ data, showOpen }: Props) => {
           <TableFooter>
             <TableRow>
               <TablePagination
-                colSpan={4}
+                colSpan={5}
                 count={sortedVulnerabilities.length}
                 page={safePage}
                 onPageChange={(_, newPage) => setPage(newPage)}
