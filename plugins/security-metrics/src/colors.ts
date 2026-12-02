@@ -12,6 +12,7 @@ export const SCANNER_COLORS = {
   PHAROS: '#ba68c8',
   SYSDIG: '#BDF78B',
   CODEQL: '#0f305f',
+  OTHER: '#00897B',
   TENABLE: '#4B0082',
   UNKNOWN: '#707070',
 };

@@ -3,6 +3,7 @@ export enum Scanner {
   Dependabot = 'Dependabot',
   Pharos = 'Pharos',
   Sysdig = 'Sysdig',
+  Other = 'Other',
 }
 
 export type ScannerAlertInfo = {
@@ -27,6 +28,12 @@ export type PharosSpecificInfo = {
   branch: string;
 };
 
+export type OtherSpecificInfo = {
+  toolNames: string[];
+  alerts: ScannerAlertInfo[];
+  branch: string[];
+};
+
 export type SysdigSpecificInfo = {
   htmlUrl: string;
   findingCount: number;
@@ -44,6 +51,7 @@ export type ScannerSpecificInfo = {
   codeQLInfo?: CodeQlSpecificInfo;
   pharosInfo?: PharosSpecificInfo;
   sysdigInfo?: SysdigSpecificInfo;
+  otherInfo?: OtherSpecificInfo;
 };
 
 export type Repository = {
@@ -84,7 +92,7 @@ export type Vulnerability = {
   dateFirstSeen: string;
   statusInfo: VulnerabilityStatusInfo;
   severityUpdatedAt?: string;
-  scannerSpecificInfo: ScannerSpecificInfo;
+  scannerSpecificInfo: ScannerSpecificInfo | null;
 };
 
 export type VulnerabilityStatusInfo =
