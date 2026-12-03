@@ -15,8 +15,8 @@
     "build-image": "docker build ../.. -f Dockerfile --tag backstage"
   },
   "dependencies": {
-    "@backstage-community/plugin-explore-backend": "0.15.0",
-    "@backstage-community/plugin-lighthouse-backend": "0.22.0",
+    "@backstage-community/plugin-explore-backend": "0.18.0",
+    "@backstage-community/plugin-lighthouse-backend": "0.30.0",
     "@backstage-community/plugin-tech-radar-backend": "^1.22.0",
     "@backstage/backend-defaults": "backstage:^",
     "@backstage/backend-plugin-api": "backstage:^",
@@ -51,12 +51,12 @@
     "@kartverket/backstage-plugin-security-metrics-backend": "workspace:",
     "@microsoft/microsoft-graph-types": "2.43.1",
     "@opentelemetry/api": "^1.10.0",
-    "@opentelemetry/auto-instrumentations-node": "^0.77.0",
-    "@opentelemetry/exporter-prometheus": "^0.219.0",
-    "@opentelemetry/exporter-trace-otlp-grpc": "^0.219.0",
-    "@opentelemetry/sdk-node": "^0.219.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.83.1",
+    "@opentelemetry/exporter-prometheus": "^0.301.2",
+    "@opentelemetry/exporter-trace-otlp-grpc": "^0.301.2",
+    "@opentelemetry/sdk-node": "^0.301.2",
     "app": "link:../app",
-    "better-sqlite3": "12.11.1",
+    "better-sqlite3": "13.2.0",
     "jwt-decode": "4.0.0"
   },
   "devDependencies": {
