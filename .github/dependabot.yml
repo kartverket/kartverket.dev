@@ -27,10 +27,7 @@ updates:
     schedule:
       interval: 'weekly'
     groups:
-      backstage-dependencies:
-        patterns:
-          - '@backstage/*'
-      other-dependencies:
+      npm-dependencies:
         patterns:
           - '*'
         exclude-patterns:
