@@ -266,7 +266,7 @@ export const UniqueVulnerabilitiesTable = ({ data, showOpen }: Props) => {
 
               <TableCell width="30%">Beskrivelse</TableCell>
 
-              <TableCell width="130">
+              <TableCell width="150">
                 <Tooltip
                   title="Når sårbarheten ble oppdaget. Ved flere komponenter vises den nyeste datoen."
                   placement="top"
