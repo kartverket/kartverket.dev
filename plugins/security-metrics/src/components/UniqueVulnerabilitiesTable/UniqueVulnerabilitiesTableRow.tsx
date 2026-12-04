@@ -225,7 +225,7 @@ export const UniqueVulnerabilitiesTableRow = ({ vulnerability }: Props) => {
                     >
                       <TableCell sx={{ borderBottom: 'none', width: 190 }} />
                       <TableCell sx={{ borderBottom: 'none', width: '30%' }} />
-                      <TableCell sx={{ borderBottom: 'none', width: 130 }}>
+                      <TableCell sx={{ borderBottom: 'none', width: 150 }}>
                         <DateFirstSeen date={component.dateFirstSeen} />
                       </TableCell>
                       <TableCell sx={{ borderBottom: 'none', width: 360 }}>
