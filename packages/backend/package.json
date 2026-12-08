@@ -51,12 +51,12 @@
     "@kartverket/backstage-plugin-security-metrics-backend": "workspace:",
     "@microsoft/microsoft-graph-types": "2.43.1",
     "@opentelemetry/api": "^1.10.0",
-    "@opentelemetry/auto-instrumentations-node": "^0.77.0",
-    "@opentelemetry/exporter-prometheus": "^0.219.0",
-    "@opentelemetry/exporter-trace-otlp-grpc": "^0.219.0",
-    "@opentelemetry/sdk-node": "^0.219.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/exporter-prometheus": "^0.302.0",
+    "@opentelemetry/exporter-trace-otlp-grpc": "^0.302.0",
+    "@opentelemetry/sdk-node": "^0.302.0",
     "app": "link:../app",
-    "better-sqlite3": "12.11.1",
+    "better-sqlite3": "13.2.0",
     "jwt-decode": "4.0.0"
   },
   "devDependencies": {
