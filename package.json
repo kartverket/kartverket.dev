@@ -66,7 +66,8 @@
     "prismjs": "^1.30.0",
     "dompurify": "^3.4.14",
     "@yarnpkg/core/got": "^11.7.0",
-    "@backstage/plugin-catalog-backend@npm:^4.0.0": "patch:@backstage/plugin-catalog-backend@npm%3A4.0.0#~/.yarn/patches/@backstage-plugin-catalog-backend-npm-4.0.0-2e6fefa1a7.patch"
+    "@backstage/plugin-catalog-backend@npm:^4.0.0": "patch:@backstage/plugin-catalog-backend@npm%3A4.0.0#~/.yarn/patches/@backstage-plugin-catalog-backend-npm-4.0.0-2e6fefa1a7.patch",
+    "nodetar": "8.0.0"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
