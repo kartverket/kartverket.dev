@@ -32,11 +32,14 @@ updates:
           - '*'
         exclude-patterns:
           - '@backstage/*'
+          - '@backstage-community/*'
+      # Kept separate so updates targeting a newer Backstage release can be rejected in isolation
+      backstage-community-dependencies:
+        patterns:
+          - '@backstage-community/*'
     ignore:
       # Stay on the major versions Backstage currently supports
-      - dependency-name: '@mui/icons-material'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@mui/material'
+      - dependency-name: '@mui/*'
         update-types: ['version-update:semver-major']
       - dependency-name: 'react'
         update-types: ['version-update:semver-major']
