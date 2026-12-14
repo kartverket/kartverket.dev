@@ -14,6 +14,7 @@ import {
   SystemSeverityCounts,
   UniqueVulnerabilities,
   SikkerhetsmetrikkerOwnerTotal,
+  SolvedCounts,
 } from './typesBackend';
 
 export class ApiService {
@@ -349,6 +350,40 @@ export class ApiService {
       },
       response => response.json(),
       'Kunne ikke hente trenddata fordi tjenesten for sikkerhetsmetrikker er utilgjengelig.',
+    );
+  }
+
+  async fetchSolvedVulnerabilityTrendsData(
+    entityName: string,
+    componentNames: string[],
+    fromDate: Date,
+    toDate: Date,
+    entraIdToken: string,
+  ): Promise<Either<ErrorResponse, SolvedCounts[]>> {
+    const safeEntityName = encodeURIComponent(entityName);
+    const endpointResult = this.buildEndpoint(
+      `/api/scannerData/${safeEntityName}/solvedTrends`,
+    );
+    if (endpointResult.isLeft()) {
+      return Left.create(endpointResult.error);
+    }
+
+    return this.request(
+      endpointResult.value,
+      entraIdToken,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          componentNames,
+          fromDate,
+          toDate,
+        }),
+      },
+      response => response.json(),
+      'Kunne ikke hente løste trenddata fordi tjenesten for sikkerhetsmetrikker er utilgjengelig.',
     );
   }
 

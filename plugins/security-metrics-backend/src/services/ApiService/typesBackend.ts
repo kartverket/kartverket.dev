@@ -211,6 +211,16 @@ export type SeverityCounts = {
   openCritical: number | null;
 };
 
+export type SolvedCounts = {
+  date: string;
+  solvedNegligible: number;
+  solvedUnknown: number;
+  solvedLow: number;
+  solvedMedium: number;
+  solvedHigh: number;
+  solvedCritical: number;
+};
+
 export type SeverityCount = {
   unknown: number;
   negligible: number;

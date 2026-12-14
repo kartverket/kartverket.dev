@@ -22,6 +22,7 @@ Router-endepunktene er markert som `allow: 'unauthenticated'` p√• Backstage-niv√
 | GET    | `/proxy/fetch-component-metrics/`       | `GET /api/scannerData/{component}`                       |
 | POST   | `/proxy/fetch-owners-metrics/`          | `POST /api/scannerData/{entity}/owners`                  |
 | POST   | `/proxy/fetch-trends/`                  | `POST /api/scannerData/{entity}/trends`                  |
+| POST   | `/proxy/fetch-solved-trends/`           | `POST /api/scannerData/{entity}/solvedTrends`            |
 | PUT    | `/proxy/change-status-vulnerability/`   | `PUT /api/oppdateringer/alertsMetadata/status`           |
 | GET    | `/proxy/configure-notifications/`       | `GET /api/slack/configure-notifications`                 |
 | PUT    | `/proxy/configure-notifications/`       | `PUT /api/slack/configure-notifications`                 |
