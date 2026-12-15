@@ -2303,26 +2303,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-explore-react@npm:^0.16.0":
-  version: 0.16.0
-  resolution: "@backstage-community/plugin-explore-react@npm:0.16.0"
+"@backstage-community/plugin-explore-react@npm:^0.16.1":
+  version: 0.16.1
+  resolution: "@backstage-community/plugin-explore-react@npm:0.16.1"
   dependencies:
     "@backstage-community/plugin-explore-common": "npm:^0.16.0"
     "@backstage/core-plugin-api": "npm:^1.13.0"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/2251eb71157763c433dfd02d42f0e95ac3b7655303a617e7219a90465ceaea45adfb092d648cf023713fe129410b7f3a46f06dd9d0c9a979778d265c36cae426
+    react: ^18.0.0
+    react-dom: ^18.0.0
+    react-router-dom: ^6.30.2
+  checksum: 10c0/998cfbd6ff5fffd30d62d035fac2dc4b2fb99fbac93b81f2ffab489586ab5491d04e9eae274dd7dac50ee25941773cd66c0b990d66073427fd4af18644c89df0
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-explore@npm:1.2.0":
-  version: 1.2.0
-  resolution: "@backstage-community/plugin-explore@npm:1.2.0"
+"@backstage-community/plugin-explore@npm:1.2.1":
+  version: 1.2.1
+  resolution: "@backstage-community/plugin-explore@npm:1.2.1"
   dependencies:
     "@backstage-community/plugin-explore-common": "npm:^0.16.0"
-    "@backstage-community/plugin-explore-react": "npm:^0.16.0"
+    "@backstage-community/plugin-explore-react": "npm:^0.16.1"
     "@backstage/catalog-client": "npm:^1.16.4"
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/core-compat-api": "npm:^0.6.0"
@@ -2335,22 +2335,22 @@ __metadata:
     "@backstage/plugin-search-react": "npm:^1.12.0"
     "@backstage/ui": "npm:^0.20.0"
     "@remixicon/react": "npm:>=4.6.0 <4.9.0"
-    "@types/react": "npm:^16.13.1 || ^17.0.0 || ^18.0.0"
+    "@types/react": "npm:^18.0.0"
     classnames: "npm:^2.2.6"
     pluralize: "npm:^8.0.0"
     react-use: "npm:^17.2.4"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
+    react: ^18.0.0
+    react-dom: ^18.0.0
     react-router: "*"
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/757b2c034bb2c47aafa540ed0bf45f133ac5f65233b8dfae112d76d6cc66486bf5f2abee8eda88274cb582300735549b96992d256b28f3ed9178828dbe19f28d
+    react-router-dom: ^6.30.2
+  checksum: 10c0/78b2752e32b2700e4b98350ac5c3a0f9ed0b7b3b540f9011e537de904d99cff7b7fbf85eb7876cb6974920c8a4bb26167fbd8c0025c5b48dabe3df50d8db9a4f
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-github-actions@npm:1.7.0":
-  version: 1.7.0
-  resolution: "@backstage-community/plugin-github-actions@npm:1.7.0"
+"@backstage-community/plugin-github-actions@npm:1.7.1":
+  version: 1.7.1
+  resolution: "@backstage-community/plugin-github-actions@npm:1.7.1"
   dependencies:
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/core-compat-api": "npm:^0.6.0"
@@ -2365,23 +2365,23 @@ __metadata:
     "@material-ui/lab": "npm:4.0.0-alpha.61"
     "@octokit/rest": "npm:^19.0.3"
     "@remixicon/react": "npm:>=4.6.0 <4.9.0"
-    "@types/react": "npm:^16.13.1 || ^17.0.0 || ^18.0.0"
+    "@types/react": "npm:^18.0.0"
     git-url-parse: "npm:^14.0.0"
     luxon: "npm:^3.0.0"
     react-aria-components: "npm:^1.3.0"
     react-use: "npm:^17.2.4"
     zod: "npm:^4.0.0"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/87c675f7d94f01505e35eff513e5c2ba170f0e58a62946910ad1754993b1133e403057ccc4d84ff22c8788a7f60811303396c5b21a2c7888c6432bcffd7df03a
+    react: ^18.0.0
+    react-dom: ^18.0.0
+    react-router-dom: ^6.30.2
+  checksum: 10c0/cc3df0988c313fb30c3c149d48aef665a81aaa88aa7c1dda8a77a05e1b8f9a936e6ec3e8581ba279f92148a59548b49cbdea0bf1b85bf3a6aa2557c19398ae76
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-grafana@npm:1.3.0":
-  version: 1.3.0
-  resolution: "@backstage-community/plugin-grafana@npm:1.3.0"
+"@backstage-community/plugin-grafana@npm:1.3.1":
+  version: 1.3.1
+  resolution: "@backstage-community/plugin-grafana@npm:1.3.1"
   dependencies:
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/core-components": "npm:^0.18.16"
@@ -2393,10 +2393,10 @@ __metadata:
     jsep: "npm:^1.3.8"
     react-use: "npm:^17.2.4"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/eb2f513d2f2672d0c66e852b8cf3e15038998dfe7b3ca9a11e5853958ec45e3b11b703285cde017971845f18cb0bdb7b31fe4a1222773a1f3450a452f4dbbc15
+    react: ^18.0.0
+    react-dom: ^18.0.0
+    react-router-dom: ^6.30.2
+  checksum: 10c0/c9cfe31c66770c12428d77e62f7a0ab10f058d0cfa38db2974282e410984c6f82192517b5ef1146145b8f2fb63755f104eb51f70ab89c36c11a92d58c2fe71a5
   languageName: node
   linkType: hard
 
@@ -2424,9 +2424,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-lighthouse@npm:0.29.0":
-  version: 0.29.0
-  resolution: "@backstage-community/plugin-lighthouse@npm:0.29.0"
+"@backstage-community/plugin-lighthouse@npm:0.30.1":
+  version: 0.30.1
+  resolution: "@backstage-community/plugin-lighthouse@npm:0.30.1"
   dependencies:
     "@backstage-community/plugin-lighthouse-common": "npm:^0.26.0"
     "@backstage/catalog-model": "npm:^1.10.3"
@@ -2436,56 +2436,53 @@ __metadata:
     "@backstage/frontend-plugin-api": "npm:^1.0.0"
     "@backstage/plugin-catalog-react": "npm:^4.0.0"
     "@backstage/ui": "npm:^0.20.0"
-    "@material-ui/core": "npm:^4.12.2"
-    "@material-ui/icons": "npm:^4.9.1"
-    "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@types/react": "npm:^16.13.1 || ^17.0.0 || ^18.0.0"
+    "@remixicon/react": "npm:>=4.6.0 <4.9.0"
+    "@types/react": "npm:^18.0.0"
     react-use: "npm:^17.2.4"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/fd7c324294d72c8976126dbf72cf56ad8c6561b84b342771a2a591ea87e69223a29240501155457906a7c90d0ec835132e318af6f0b60a52ddbb14c54ca6076f
+    react: ^18.0.0
+    react-dom: ^18.0.0
+    react-router-dom: ^6.30.2
+  checksum: 10c0/8f63acd9bc88769551f9bc3e7925b1282d805c6f8bc0612cd71a78997e823110d73d62715042974636da47593cdd66ea18002b173f3756fa853c66e3c625c017
   languageName: node
   linkType: hard
 
 "@backstage-community/plugin-tech-radar-backend@npm:^1.24.0":
-  version: 1.24.0
-  resolution: "@backstage-community/plugin-tech-radar-backend@npm:1.24.0"
+  version: 1.24.1
+  resolution: "@backstage-community/plugin-tech-radar-backend@npm:1.24.1"
   dependencies:
-    "@backstage-community/plugin-tech-radar-common": "npm:^1.24.0"
+    "@backstage-community/plugin-tech-radar-common": "npm:^1.24.1"
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/config": "npm:^1.3.11"
     express: "npm:^4.17.1"
     express-promise-router: "npm:^4.1.0"
-    node-fetch: "npm:^2.6.7"
-    zod: "npm:^3.20.0"
-  checksum: 10c0/331ab19a8fae4c30978d220adc905956dacbf9a056e64632c26f7f8dbb5bd90ae1b525b99fd04897723564172f7bd1af680374d65e5865dc5a68be9b6c34ba15
+    zod: "npm:^4.0.0"
+  checksum: 10c0/5aff82ee66b4ffcf41e7357199027185abb0923006062566899e399a357ec2978d50ddd6a38a4d8b88f095df31407c4e7c62abc46e70d754dad7be10fb14e8b7
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-tech-radar-common@npm:^1.24.0":
-  version: 1.24.0
-  resolution: "@backstage-community/plugin-tech-radar-common@npm:1.24.0"
+"@backstage-community/plugin-tech-radar-common@npm:^1.24.1":
+  version: 1.24.1
+  resolution: "@backstage-community/plugin-tech-radar-common@npm:1.24.1"
   dependencies:
-    zod: "npm:^3.20.0"
-  checksum: 10c0/606f3397a32142af097dfd964ad79ea9ddab53de13201a1296951e6095c500c41e9aba840d9cb9c3c9e709702063cb467e89eca48fda1665cbb53aa0d095532e
+    zod: "npm:^4.0.0"
+  checksum: 10c0/9c4ee90bdbee1e8125a8330d6526ea313f795e53cc61d373e139ba7cd3ce132b57699b980459cba0167f468d6f97c6d30ad6b3d3b81ddb15eaa53a82fdc70ad1
   languageName: node
   linkType: hard
 
 "@backstage-community/plugin-tech-radar@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@backstage-community/plugin-tech-radar@npm:2.0.0"
+  version: 2.0.1
+  resolution: "@backstage-community/plugin-tech-radar@npm:2.0.1"
   dependencies:
-    "@backstage-community/plugin-tech-radar-common": "npm:^1.24.0"
+    "@backstage-community/plugin-tech-radar-common": "npm:^1.24.1"
     "@backstage/core-compat-api": "npm:^0.6.0"
     "@backstage/core-components": "npm:^0.18.16"
     "@backstage/core-plugin-api": "npm:^1.13.0"
     "@backstage/frontend-plugin-api": "npm:^1.0.0"
     "@backstage/ui": "npm:^0.20.0"
     "@remixicon/react": "npm:^4.6.0"
-    "@types/react": "npm:^16.13.1 || ^17.0.0 || ^18.0.0"
+    "@types/react": "npm:^18.0.0"
     clsx: "npm:^2.1.1"
     color: "npm:^4.0.1"
     d3-force: "npm:^3.0.0"
@@ -2494,10 +2491,10 @@ __metadata:
     react-use: "npm:^17.2.4"
     zod: "npm:^4.0.0"
   peerDependencies:
-    react: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.13.1 || ^17.0.0 || ^18.0.0
-    react-router-dom: 6.0.0-beta.0 || ^6.3.0
-  checksum: 10c0/571141b53e3a9ca3c081ae28399c6070c80a8253006fb8eb2ddc3d295f65e7d8e32d2f479602ce4678ded09e0480625a93fe351927237475af813a5e482948f3
+    react: ^18.0.0
+    react-dom: ^18.0.0
+    react-router-dom: ^6.30.2
+  checksum: 10c0/e54b24536de9220cc1bb4d6109faa1267ebf315043d08bde6ac3642f322634931f511172014b55221a45c532bd758f23c518f5df5174bddfb50802a630bf264b
   languageName: node
   linkType: hard
 
@@ -16323,10 +16320,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "app@workspace:packages/app"
   dependencies:
-    "@backstage-community/plugin-explore": "npm:1.2.0"
-    "@backstage-community/plugin-github-actions": "npm:1.7.0"
-    "@backstage-community/plugin-grafana": "npm:1.3.0"
-    "@backstage-community/plugin-lighthouse": "npm:0.29.0"
+    "@backstage-community/plugin-explore": "npm:1.2.1"
+    "@backstage-community/plugin-github-actions": "npm:1.7.1"
+    "@backstage-community/plugin-grafana": "npm:1.3.1"
+    "@backstage-community/plugin-lighthouse": "npm:0.30.1"
     "@backstage-community/plugin-tech-radar": "npm:^2.0.0"
     "@backstage/app-defaults": "backstage:^"
     "@backstage/catalog-model": "backstage:^"
@@ -36797,7 +36794,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.20.0, zod@npm:^3.22.4":
+"zod@npm:^3.22.4":
   version: 3.25.76
   resolution: "zod@npm:3.25.76"
   checksum: 10c0/5718ec35e3c40b600316c5b4c5e4976f7fee68151bc8f8d90ec18a469be9571f072e1bbaace10f1e85cf8892ea12d90821b200e980ab46916a6166a4260a983c
