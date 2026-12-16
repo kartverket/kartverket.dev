@@ -6270,9 +6270,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hookform/resolvers@npm:7.0.14":
-  version: 7.0.14
-  resolution: "@hookform/resolvers@npm:7.0.14"
+"@hookform/resolvers@npm:7.0.16":
+  version: 7.0.16
+  resolution: "@hookform/resolvers@npm:7.0.16"
   dependencies:
     "@standard-schema/utils": "npm:^0.3.0"
   peerDependencies:
@@ -6347,7 +6347,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/f7933f1e914ba2babc5cfc42d2727edda30c6a034c482552e8ba52ceab69712e876ee1c206ae2e1a92ece528895510bf093c976ca63affbb946e1b970ab185f7
+  checksum: 10c0/4861b521a9e4442b3dc9e723ed7b8d04e9feeb34f4d1c259704744f0cc564c9b3d88579e18605b4d8081e9ce16e54c9991194577f650ce203905b9c1ead30efe
   languageName: node
   linkType: hard
 
@@ -7272,7 +7272,7 @@ __metadata:
     "@backstage/plugin-catalog-import": "backstage:^"
     "@backstage/plugin-catalog-react": "backstage:^"
     "@backstage/ui": "backstage:^"
-    "@hookform/resolvers": "npm:7.0.14"
+    "@hookform/resolvers": "npm:7.0.16"
     "@mui/icons-material": "npm:7.3.11"
     "@octokit/core": "npm:7.0.8"
     "@octokit/rest": "npm:22.0.1"
