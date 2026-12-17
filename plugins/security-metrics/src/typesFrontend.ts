@@ -225,6 +225,16 @@ export type TrendSeverityCounts = {
   openCritical: number | null;
 };
 
+export type SolvedSeverityCounts = {
+  date: string;
+  solvedUnknown: number;
+  solvedNegligible: number;
+  solvedLow: number;
+  solvedMedium: number;
+  solvedHigh: number;
+  solvedCritical: number;
+};
+
 export type SeverityCount = {
   unknown: number;
   negligible: number;
@@ -295,6 +305,8 @@ export type ErrorResponse = {
 
 export type GraphTimeline =
   'fourteenDays' | 'oneMonth' | 'threeMonths' | 'sixMonths' | 'oneYear';
+
+export type GraphData = 'open' | 'solved';
 
 export type ContextFacet = Exclude<
   ContextSignal,

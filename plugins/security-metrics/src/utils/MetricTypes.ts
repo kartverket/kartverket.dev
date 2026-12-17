@@ -6,6 +6,7 @@ export enum MetricTypes {
   systems = 'systems',
   uniqueVulnerabilities = 'unique-vulnerabilities',
   trends = 'trends',
+  solvedTrends = 'solved-trends',
   riscStatus = 'risc-status',
   changeStatusVulnerability = 'change-status-vulnerability',
   configureNotifications = 'configure-notifications',
