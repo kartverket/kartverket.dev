@@ -13,23 +13,38 @@ import type {
   ValueType,
 } from 'recharts/types/component/DefaultTooltipContent';
 import type { TooltipContentProps } from 'recharts';
-import { SEVERITY_COLORS } from '../../colors';
+import { BASIC_COLORS, SEVERITY_COLORS } from '../../colors';
 import { GraphTimeline, SolvedSeverityCounts } from '../../typesFrontend';
 import { TrendTooltip } from './TrendTooltip';
 
 interface SolvedTrendBarChartProps {
   trendData: SolvedSeverityCounts[];
   graphTimeline: GraphTimeline;
+  showTotal: boolean;
 }
 
 export const SolvedTrendBarChart = ({
   trendData,
   graphTimeline,
+  showTotal,
 }: SolvedTrendBarChartProps) => {
   const isDarkMode = useTheme().palette.mode === 'dark';
-  const data = [...trendData].sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
-  );
+  const data = trendData
+    .map(item => {
+      const other =
+        item.solvedUnknown +
+        item.solvedNegligible +
+        item.solvedLow +
+        item.solvedMedium;
+
+      return {
+        ...item,
+        other,
+        total: item.solvedCritical + item.solvedHigh + other,
+      };
+    })
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const totalByDate = new Map(data.map(({ date, total }) => [date, total]));
 
   return (
     <ResponsiveContainer
@@ -49,7 +64,19 @@ export const SolvedTrendBarChart = ({
         <YAxis allowDecimals={false} />
         <Tooltip
           content={(props: TooltipContentProps<ValueType, NameType>) => (
-            <TrendTooltip {...props} isDarkMode={isDarkMode} />
+            <TrendTooltip
+              {...props}
+              isDarkMode={isDarkMode}
+              payload={props.payload?.map(entry =>
+                entry.dataKey === 'other'
+                  ? {
+                      ...entry,
+                      name: 'Totalt antall løste sårbarheter',
+                      value: totalByDate.get(String(props.label)),
+                    }
+                  : entry,
+              )}
+            />
           )}
         />
         <Bar
@@ -64,6 +91,18 @@ export const SolvedTrendBarChart = ({
           stackId="solved"
           fill={SEVERITY_COLORS.HIGH}
         />
+        {showTotal && (
+          <Bar
+            dataKey="other"
+            name="Øvrige løste sårbarheter"
+            stackId="solved"
+            fill={
+              isDarkMode
+                ? BASIC_COLORS.PRIMARY_LIGHT
+                : BASIC_COLORS.PRIMARY_DARK
+            }
+          />
+        )}
       </BarChart>
     </ResponsiveContainer>
   );

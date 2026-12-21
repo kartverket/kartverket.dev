@@ -72,6 +72,7 @@ export const Trend = ({ componentNames, showTotal, showOpen }: TrendProps) => {
             <SolvedTrendBarChart
               trendData={solvedTrends.data}
               graphTimeline={graphTimeline}
+              showTotal={showTotal}
             />
           )
         : trends.data && (
