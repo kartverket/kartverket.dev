@@ -35,7 +35,13 @@ export const Trend = ({ componentNames, showTotal, showOpen }: TrendProps) => {
     ? componentNames
     : [componentNames];
 
-  const trends = useTrendsQuery(entity.metadata.name, items, fromDate, toDate);
+  const trends = useTrendsQuery(
+    entity.metadata.name,
+    items,
+    fromDate,
+    toDate,
+    graphData === 'open',
+  );
   const solvedTrends = useSolvedTrendsQuery(
     entity.metadata.name,
     items,
