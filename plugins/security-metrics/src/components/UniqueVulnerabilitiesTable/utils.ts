@@ -4,7 +4,8 @@ import type {
 } from '../../typesFrontend';
 import { aggregatedToRiskInputs, computeRiskScore } from '../shared/riskScore';
 
-export type SortType = 'Komponenter' | 'Alvorlighetsgrad' | 'Prioritet';
+export type SortType =
+  'Komponenter' | 'Alvorlighetsgrad' | 'Prioritet' | 'Dato';
 export type SortOrder = 'asc' | 'desc';
 
 export const severityRank: Record<AggregatedVulnerability['severity'], number> =
@@ -26,6 +27,25 @@ export const compareByAffectedComponents = (
   a: AggregatedVulnerability,
   b: AggregatedVulnerability,
 ) => b.affectedComponents.length - a.affectedComponents.length;
+
+export const getLatestDateFirstSeen = (
+  vulnerability: AggregatedVulnerability,
+): string =>
+  vulnerability.affectedComponents.reduce(
+    (latest, component) =>
+      new Date(component.dateFirstSeen).getTime() > new Date(latest).getTime()
+        ? component.dateFirstSeen
+        : latest,
+    vulnerability.affectedComponents[0]?.dateFirstSeen ??
+      vulnerability.latestDateFirstSeen,
+  );
+
+export const compareByDate = (
+  a: AggregatedVulnerability,
+  b: AggregatedVulnerability,
+) =>
+  new Date(getLatestDateFirstSeen(b)).getTime() -
+  new Date(getLatestDateFirstSeen(a)).getTime();
 
 export const compareByPriority = (
   a: AggregatedVulnerability,

@@ -34,6 +34,9 @@ export const SeverityColors = {
   unknown: SEVERITY_COLORS.UNKNOWN,
 };
 
+export const getScannerLabel = (scanner: Scanner) =>
+  scanner === Scanner.Other ? 'Annen kodeskanning' : scanner;
+
 export const getScannerColor = (scanner: string) => {
   switch (scanner) {
     case Scanner.CodeQL:
@@ -44,6 +47,8 @@ export const getScannerColor = (scanner: string) => {
       return SCANNER_COLORS.PHAROS;
     case Scanner.Sysdig:
       return SCANNER_COLORS.SYSDIG;
+    case Scanner.Other:
+      return SCANNER_COLORS.OTHER;
     default:
       return SCANNER_COLORS.UNKNOWN;
   }

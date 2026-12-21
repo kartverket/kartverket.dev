@@ -21,9 +21,40 @@ updates:
     schedule:
       interval: 'weekly'
 
+    # Maintain Yarn workspace dependencies
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      npm-dependencies:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@backstage/*'
+          - '@backstage-community/*'
+      # Kept separate so updates targeting a newer Backstage release can be rejected in isolation
+      backstage-community-dependencies:
+        patterns:
+          - '@backstage-community/*'
+    ignore:
+      # Stay on the major versions Backstage currently supports
+      - dependency-name: '@mui/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-dom'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-router'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-router-dom'
+        update-types: ['version-update:semver-major']
+
   # Maintain docker images
   - package-ecosystem: 'docker'
-    directory: '/'
+    directory: '/packages/backend'
     schedule:
       interval: 'daily'
     groups:

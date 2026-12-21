@@ -22,7 +22,12 @@ export const getScannerStatusData = (
 export const getAggregatedScannerStatus = (
   rows: RepositoryScannerStatusData[],
 ): AggregatedScannerStatus[] => {
-  const scanners = Object.values(Scanner);
+  const scanners = [
+    Scanner.Dependabot,
+    Scanner.CodeQL,
+    Scanner.Pharos,
+    Scanner.Sysdig,
+  ];
 
   return scanners.map(scanner => {
     let on = 0;

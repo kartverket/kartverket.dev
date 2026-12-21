@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": "24.22.1"
+    "node": ">=26.13.1 <27"
   },
   "scripts": {
     "dev": "yarn workspaces foreach -A --include backend --include app --parallel --jobs unlimited -v -i run start",
@@ -46,13 +46,13 @@
     "@backstage/cli-defaults": "backstage:^",
     "@jest/environment-jsdom-abstract": "30.5.2",
     "@types/jest": "30.0.0",
-    "@types/node": "25.9.9",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
-    "knip": "6.45.1",
-    "lint-staged": "16.4.0",
-    "prettier": "3.10.1",
+    "knip": "6.56.0",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.3",
     "typescript": "6.0.3"
   },
   "resolutions": {
@@ -66,7 +66,10 @@
     "prismjs": "^1.30.0",
     "dompurify": "^3.4.14",
     "@yarnpkg/core/got": "^11.7.0",
-    "@backstage/plugin-catalog-backend@npm:^4.0.0": "patch:@backstage/plugin-catalog-backend@npm%3A4.0.0#~/.yarn/patches/@backstage-plugin-catalog-backend-npm-4.0.0-2e6fefa1a7.patch"
+    "websocket-driver": "0.8.3",
+    "@backstage/plugin-catalog-backend@npm:^4.0.0": "patch:@backstage/plugin-catalog-backend@npm%3A4.0.0#~/.yarn/patches/@backstage-plugin-catalog-backend-npm-4.0.0-2e6fefa1a7.patch",
+    "tar": "^8.1.5",
+    "node-gyp": "^13.2.0"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
@@ -79,7 +82,7 @@
     ]
   },
   "dependencies": {
-    "@types/react": "18.3.31"
+    "@types/react": "18.3.32"
   },
   "packageManager": "yarn@4.9.1+sha512.f95ce356460e05be48d66401c1ae64ef84d163dd689964962c6888a9810865e39097a5e9de748876c2e0bf89b232d583c33982773e9903ae7a76257270986538"
 }

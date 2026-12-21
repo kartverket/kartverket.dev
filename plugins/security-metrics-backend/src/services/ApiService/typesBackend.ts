@@ -127,9 +127,11 @@ export type UniqueVulnerabilities = {
 
 export type AggregatedAffectedComponent = {
   componentName: string;
+  dateFirstSeen: string;
   status: Status | null;
   isDirect: boolean | null;
   isRunning: boolean | null;
+  sysdigClusters?: string[];
 };
 
 export type AggregatedVulnerability = {
@@ -137,10 +139,10 @@ export type AggregatedVulnerability = {
   severity: Severity;
   scanners: Scanner[];
   summary: string;
-  dateFirstSeen: string;
   isFixable: boolean;
   isExploitable: boolean;
   isCisaKEV: boolean;
+  latestDateFirstSeen: string;
   affectedComponents: AggregatedAffectedComponent[];
 };
 
