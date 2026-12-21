@@ -45,6 +45,12 @@ export const SolvedTrendBarChart = ({
     })
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   const totalByDate = new Map(data.map(({ date, total }) => [date, total]));
+  const yAxisMax = Math.max(
+    0,
+    ...data.map(item =>
+      showTotal ? item.total : item.solvedCritical + item.solvedHigh,
+    ),
+  );
 
   return (
     <ResponsiveContainer
@@ -61,7 +67,7 @@ export const SolvedTrendBarChart = ({
               : format(new Date(timestamp), 'dd-MM')
           }
         />
-        <YAxis allowDecimals={false} />
+        <YAxis type="number" domain={[0, yAxisMax]} allowDecimals={false} />
         <Tooltip
           content={(props: TooltipContentProps<ValueType, NameType>) => (
             <TrendTooltip
