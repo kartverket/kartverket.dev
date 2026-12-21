@@ -68,15 +68,13 @@ export const Trend = ({ componentNames, showTotal, showOpen }: TrendProps) => {
         </Typography>
       )}
       {graphData === 'solved'
-        ? solvedTrends.data &&
-          solvedTrends.data.length > 0 && (
+        ? solvedTrends.data && (
             <SolvedTrendBarChart
               trendData={solvedTrends.data}
               graphTimeline={graphTimeline}
             />
           )
-        : trends.data &&
-          trends.data.length > 0 && (
+        : trends.data && (
             <Graph
               trendData={trends.data}
               graphTimeline={graphTimeline}
