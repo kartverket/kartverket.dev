@@ -370,6 +370,44 @@ export const createRouter = async (
     ),
   );
 
+  router.post(
+    '/proxy/fetch-solved-trends/',
+    withErrorHandling(
+      logger,
+      'Failed to fetch solved vulnerability trends data',
+      async (req, res) => {
+        const authError = await requireBackstageToken(req, auth);
+        if (authError) {
+          return res.status(authError.status).send(authError);
+        }
+
+        const entityName = req.query.entityName as string | undefined;
+        if (!entityName) {
+          return res
+            .status(400)
+            .send(
+              errorResponse(
+                400,
+                'BAD_REQUEST',
+                'Mangler entityName query parameter',
+              ),
+            );
+        }
+
+        const request = req.body as FetchTrendsRequestBody;
+        const result = await apiService.fetchSolvedVulnerabilityTrendsData(
+          entityName,
+          request.componentNames,
+          request.fromDate,
+          request.toDate,
+          request.entraIdToken,
+        );
+
+        return sendEither(res, result);
+      },
+    ),
+  );
+
   router.put(
     '/proxy/change-status-vulnerability/',
     withErrorHandling(

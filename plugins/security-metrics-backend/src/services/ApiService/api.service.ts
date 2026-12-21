@@ -14,7 +14,13 @@ import {
   SystemSeverityCounts,
   UniqueVulnerabilities,
   SikkerhetsmetrikkerOwnerTotal,
+  SolvedCounts,
 } from './typesBackend';
+
+type TrendResponses = {
+  trends: SeverityCounts[];
+  solvedTrends: SolvedCounts[];
+};
 
 export class ApiService {
   private readonly baseUrl: string;
@@ -318,22 +324,23 @@ export class ApiService {
     );
   }
 
-  async fetchVulnerabilityTrendsData(
+  private async fetchTrendData<T extends keyof TrendResponses>(
+    kind: T,
     entityName: string,
     componentNames: string[],
     fromDate: Date,
     toDate: Date,
     entraIdToken: string,
-  ): Promise<Either<ErrorResponse, SeverityCounts[]>> {
+  ): Promise<Either<ErrorResponse, TrendResponses[T]>> {
     const safeEntityName = encodeURIComponent(entityName);
     const endpointResult = this.buildEndpoint(
-      `/api/scannerData/${safeEntityName}/trends`,
+      `/api/scannerData/${safeEntityName}/${kind}`,
     );
     if (endpointResult.isLeft()) {
       return Left.create(endpointResult.error);
     }
 
-    return this.request(
+    return this.request<TrendResponses[T]>(
       endpointResult.value,
       entraIdToken,
       {
@@ -348,7 +355,43 @@ export class ApiService {
         }),
       },
       response => response.json(),
-      'Kunne ikke hente trenddata fordi tjenesten for sikkerhetsmetrikker er utilgjengelig.',
+      kind === 'trends'
+        ? 'Kunne ikke hente trenddata fordi tjenesten for sikkerhetsmetrikker er utilgjengelig.'
+        : 'Kunne ikke hente løste trenddata fordi tjenesten for sikkerhetsmetrikker er utilgjengelig.',
+    );
+  }
+
+  async fetchVulnerabilityTrendsData(
+    entityName: string,
+    componentNames: string[],
+    fromDate: Date,
+    toDate: Date,
+    entraIdToken: string,
+  ): Promise<Either<ErrorResponse, SeverityCounts[]>> {
+    return this.fetchTrendData(
+      'trends',
+      entityName,
+      componentNames,
+      fromDate,
+      toDate,
+      entraIdToken,
+    );
+  }
+
+  async fetchSolvedVulnerabilityTrendsData(
+    entityName: string,
+    componentNames: string[],
+    fromDate: Date,
+    toDate: Date,
+    entraIdToken: string,
+  ): Promise<Either<ErrorResponse, SolvedCounts[]>> {
+    return this.fetchTrendData(
+      'solvedTrends',
+      entityName,
+      componentNames,
+      fromDate,
+      toDate,
+      entraIdToken,
     );
   }
 

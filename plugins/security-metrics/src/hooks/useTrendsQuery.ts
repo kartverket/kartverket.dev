@@ -1,47 +1,18 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { getAuthenticationTokens } from '../utils/authenticationUtils';
 import { MetricTypes } from '../utils/MetricTypes';
-import { useConfig } from './getConfig';
-import { TrendSeverityCounts } from '../typesFrontend';
-import { post } from '../api/client';
+import { useTrendQuery } from './useTrendQuery';
 
 export const useTrendsQuery = (
   entityName: string,
   componentNames: string[],
   fromDate: Date,
   toDate: Date,
-) => {
-  const { config, backstageAuthApi, microsoftAuthApi, endpointUrl } = useConfig(
+  enabled: boolean,
+) =>
+  useTrendQuery(
     MetricTypes.trends,
+    entityName,
+    componentNames,
+    fromDate,
+    toDate,
+    enabled,
   );
-
-  return useQuery<TrendSeverityCounts[], Error>({
-    queryKey: ['trends', [...componentNames], fromDate, toDate],
-    queryFn: async () => {
-      const { entraIdToken, backstageToken } = await getAuthenticationTokens(
-        config,
-        backstageAuthApi,
-        microsoftAuthApi,
-      );
-      endpointUrl.searchParams.set('entityName', entityName);
-      return post<
-        {
-          componentNames: string[];
-          fromDate: Date;
-          toDate: Date;
-          entraIdToken: string;
-        },
-        TrendSeverityCounts[]
-      >(endpointUrl, backstageToken, {
-        componentNames,
-        fromDate,
-        toDate,
-        entraIdToken,
-      });
-    },
-    staleTime: 3600000,
-    refetchOnWindowFocus: false,
-    enabled: componentNames.length > 0,
-    placeholderData: keepPreviousData,
-  });
-};
