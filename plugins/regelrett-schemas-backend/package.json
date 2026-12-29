@@ -24,7 +24,7 @@
     "postpack": "backstage-cli package postpack"
   },
   "dependencies": {
-    "@azure/msal-node": "7.2.4",
+    "@azure/msal-node": "7.2.5",
     "@backstage/backend-plugin-api": "backstage:^",
     "@backstage/config": "backstage:^",
     "express": "5.3.0",
